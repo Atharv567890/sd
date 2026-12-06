@@ -1,29 +1,174 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>My AI Assistant</title>
+  <link href="https://googleapis.com" rel="stylesheet">
   <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
-      font-family: system-ui, sans-serif;
-      max-width: 600px;
-      margin: 60px auto;
-      padding: 0 20px;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      /* Soft aesthetic aura gradient */
+      background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+      background-image: 
+        radial-gradient(at 15% 15%, rgba(216, 180, 254, 0.45) 0px, transparent 50%),
+        radial-gradient(at 85% 20%, rgba(165, 243, 252, 0.45) 0px, transparent 50%),
+        radial-gradient(at 50% 85%, rgba(254, 205, 211, 0.45) 0px, transparent 50%);
+      color: #1e293b;
+    }
+
+    /* Main Frosted Glass Container */
+    .chat-card {
+      width: 100%;
+      max-width: 780px;
+      height: 85vh;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 28px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Top Header */
+    .header {
+      padding: 20px 28px;
+      background: rgba(255, 255, 255, 0.5);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #a855f7, #ec4899);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 18px;
+      box-shadow: 0 6px 16px rgba(168, 85, 247, 0.25);
+    }
+
+    .title-group h1 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .status {
+      font-size: 13px;
+      color: #64748b;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+    }
+
+    /* Full-Page Embed Container */
+    .chat-body {
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Styling if you paste an iframe embed */
+    .chat-body iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* Placeholder message shown before you paste your embed */
+    .placeholder {
+      margin: auto;
       text-align: center;
+      padding: 32px;
+      max-width: 420px;
+    }
+
+    .placeholder h2 {
+      font-size: 20px;
+      margin-bottom: 10px;
+      color: #334155;
+    }
+
+    .placeholder p {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #64748b;
     }
   </style>
 </head>
 <body>
-  <h1>Welcome to My AI Assistant</h1>
-  <p>Click the chat bubble in the bottom corner to start talking!</p>
 
-  <!-- PASTE_YOUR_SCRIPT_HERE right before the closing body tag -->
-  <script
+  <main class="chat-card">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <div class="avatar">AI</div>
+        <div class="title-group">
+          <h1>Aura AI</h1>
+          <div class="status">
+            <span class="dot"></span> Online & ready to help
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Chat Area -->
+    <section class="chat-body">
+      <!-- STEP: Replace this placeholder div with your <iframe> embed code for full-page chat -->
+      <div class="placeholder">
+        <h2>Your AI Space is Ready ✨</h2>
+        <p>
+          Copy the <strong>iframe embed code</strong> from your free AI builder (like Chatbase, Botpress, or TalkSilo) and paste it right here to fill this entire card.
+        </p>
+      </div>
+    </section>
+  </main> 
+  
+<script
   src="https://app.chat.ethora.com/widget/assistant.js"
   id="chat-content-assistant"
   data-app-id="6b1593a7c57c151fa6c99217"
   data-api-base="https://api.chat.ethora.com/v1"
-> </script>
+></script>
+  
 </body>
 </html>
